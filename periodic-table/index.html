@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>The Periodic Table — Bilingual Teaching Site</title>
+<meta name="description" content="Explore all 118 elements: tap any cell for its 3D atom, everyday-life treasure hunts, quizzes and bilingual explanations in English and Chinese.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -627,11 +628,144 @@ details.explore, section[id], .explore-head, .detail{scroll-margin-top:72px}
   body:not(.lang-en) .collected b .en{display:none}
   .collected{gap:9px}
 }
+
+/* ===== fix pass: first-screen table, 44px targets, language cleanliness ===== */
+html{scroll-padding-top:84px}
+header[id],section[id],details.explore,.explore-head,.detail{scroll-margin-top:0}
+button{min-height:44px}
+.nav-in{padding-top:6px;padding-bottom:6px;gap:10px}
+.home-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:800;font-size:.88rem;white-space:nowrap;flex:none}
+.home-link:hover{border-color:var(--accent);color:var(--accent)}
+.nav-links a{min-height:44px;padding-top:6px;padding-bottom:6px}
+.lang-switch button{min-height:44px;padding:6px 13px}
+.seg button,.legend button,.chip,.scene-chips button,.stage-tools .seg button,.icon-btn{min-height:44px}
+.legend button{padding:6px 11px;font-size:.83rem}
+.chip{padding:8px 14px}
+.scene-chips button{padding:8px 14px}
+.pc-btn{min-height:44px;display:inline-flex;align-items:center;padding:4px 2px}
+input[type=range]{height:44px}
+.pin-dot{width:44px;height:44px;min-height:44px;font-size:1rem}
+.pin-dot::after{inset:-6px}
+.today-line .tile,#todayTile{min-width:46px;min-height:46px}
+#todayName{display:block}
+#todayName .en{display:inline;font-size:1em;color:inherit;font-weight:inherit}
+.pc-text small .en{margin-left:.38em}
+body.lang-en .pc-text small .en,body.lang-zh .pc-text small .en{margin-left:0}
+
+/* collected badge: bar keeps a real width, never a clipped sliver */
+.collected{flex:none;max-width:100%}
+.collected .bar{width:110px;flex:none;min-width:110px}
+@media(max-width:640px){.collected{flex:1 1 100%}.collected .bar{width:auto;flex:1 1 40px;min-width:40px}}
+
+/* compact title row; subtitle yields on shorter screens so the table fits */
+.top-zone{padding-top:10px}
+.title-row h1{font-size:clamp(1.65rem,3.2vw,2.3rem)}
+@media(min-width:641px) and (max-height:940px){.title-sub{display:none}}
+section#table{padding-top:8px}
+.toolbar{gap:8px 12px;margin-bottom:8px}
+.toolbar .searchbox{flex:1 1 400px;max-width:620px}
+.toolbar .searchbox input{min-height:48px}
+.toolbar .quick{flex:1 1 100%;margin-top:0;gap:7px}
+#quickChips{display:inline-flex;flex-wrap:wrap;gap:7px}
+.legend{margin-bottom:9px;gap:6px}
+.legend .hint{align-self:center}
+
+/* table cells: complete table in the first screen, names no longer clipped */
+.table-layout{grid-template-columns:minmax(0,1fr) 310px}
+@media(max-width:1180px){.table-layout{grid-template-columns:minmax(0,1fr)}}
+.table-scroll{padding:10px}
+.ptable{grid-template-columns:24px repeat(18,minmax(50px,1fr));min-width:972px;gap:4px}
+.cell{min-height:52px;padding:3px 2px 4px}
+body:not(.lang-en):not(.lang-zh) .cell{min-height:58px}
+.cell .sym{font-size:1.18rem;margin-top:8px;line-height:1.12}
+.cell .cn{font-size:.76rem;line-height:1.15}
+.cell .enn{font-size:.5rem;letter-spacing:-.02em;line-height:1.12}
+.cell .enn.long{font-size:.45rem}
+.cell .enn.xlong{font-size:.4rem;letter-spacing:-.03em}
+.cell.placeholder>span{white-space:nowrap;font-size:.78rem}
+.cell.placeholder small{font-size:.5rem;letter-spacing:-.02em;white-space:nowrap}
+.cell.placeholder small .zh{font-size:.72rem}
+.cell.in-collection::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;
+  background:var(--coral);border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.fgap{height:8px}
+
+/* detail card: name fully inside the big cell, one language at a time */
+.bigcell{height:auto;min-height:118px;width:108px;padding:8px 8px 10px}
+.bigcell .sym{font-size:2.25rem;line-height:1.08;margin-top:2px}
+.bigcell .cn{line-height:1.25}
+.bigcell .enn{font-size:.74rem;line-height:1.25;overflow-wrap:anywhere}
+body.lang-en .bigcell .cn,body.lang-en .anatomy-cell .cn{display:none}
+body.lang-zh .bigcell .enn,body.lang-zh .anatomy-cell .enn{display:none}
+.detail{top:76px}
+.stage-tools .seg button{padding:8px 13px}
+.icon-btn{padding:8px 14px}
+
+/* quiz: question follows the language too */
+body.lang-en .quiz-q{display:none}
+body.lang-en .quiz-q-en{font-size:1.35rem;font-weight:800;line-height:1.4;color:inherit;margin:12px 0 18px}
+.bar-row .lab .en{color:var(--muted);font-size:.86em}
+body.lang-en .bar-row .lab .en{color:inherit;font-size:1em}
+
+/* play cards now live below the table */
+.play-section{padding-top:26px}
+.play-section .explore-head{margin:0 0 4px}
+.play-section .play-grid{margin-top:12px}
+.play-section .scene-row{margin-top:12px}
+
+@media(max-width:640px){
+  .brand>span{display:none}
+  .home-link{padding:6px 10px;font-size:.84rem}
+  .lang-switch button{padding:6px 10px}
+  .top-zone{padding-top:6px}
+  .title-row{gap:8px}
+  .title-row h1{font-size:1.3rem;line-height:1.2}
+  .collected{padding:5px 12px}
+  section#table{display:flex;flex-direction:column}
+  section#table .toolbar{display:contents}
+  section#table .searchbox{order:1;margin-bottom:8px}
+  section#table .table-layout{order:2}
+  section#table .seg{order:3;margin-top:12px;flex-wrap:nowrap;width:100%}
+  section#table .seg button{flex:1 1 auto;padding:8px 4px;font-size:.84rem}
+  section#table .legend{order:4;margin:12px 0 0}
+  .toolbar .searchbox{flex:1 1 100%;max-width:none}
+  .toolbar .searchbox input{min-height:48px}
+  .toolbar .quick{display:none}
+  .legend button{padding:7px 11px;font-size:.82rem;min-height:44px}
+  .play-card::after{content:attr(data-short-en)}
+  body.lang-zh .play-card::after{content:attr(data-short-zh)}
+  .play-random::after{content:none}
+  .pc-btn{min-height:44px;font-size:.86rem}
+  body:not(.lang-en) .pc-btn .en{display:none}
+  body.lang-en .pc-btn .en{display:inline}
+  .cell{min-height:52px}
+  body:not(.lang-en):not(.lang-zh) .cell{min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .orbit-spin,.bohr .spin,.anim-bob,.anim-bob2,.anim-spin,.anim-twinkle,.anim-flow,.anim-glow,
+  .pin-dot::after,.spinning .tile,.burst,.cell.pop,.flash{animation:none!important}
+  .cell,.play-card,.bar-fill,.collected .bar i,details.explore .chev{transition:none!important}
+  .cell:hover,.cell.sel,button.play-card:hover{transform:none}
+}
+
 </style>
 </head>
 <body class="lang-en">
+<script>
+/* restore the saved language before first paint (default: English) */
+try{
+  var _savedLang = localStorage.getItem("periodic-table-lang");
+  if(_savedLang==="zh"||_savedLang==="both"){
+    document.body.classList.remove("lang-en");
+    if(_savedLang==="zh") document.body.classList.add("lang-zh");
+    document.documentElement.lang = _savedLang==="zh" ? "zh-CN" : "en";
+  }
+}catch(e){}
+</script>
 <nav>
   <div class="nav-in">
+    <a class="home-link" href="https://iris-cheng-lab.github.io/"><span class="zh">← 返回 Learning Lab 首页</span><span class="en">← Learning Lab Home</span></a>
     <div class="brand">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5" fill="#e4572e"/><g fill="none" stroke="#4f46e5" stroke-width="2"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/></g><circle cx="44" cy="24" r="3" fill="#0891b2"/></svg>
       <span><span class="zh">元素周期表教学</span><span class="en">Periodic Table</span></span>
@@ -643,14 +777,14 @@ details.explore, section[id], .explore-head, .detail{scroll-margin-top:72px}
       <a href="#explore"><span class="zh">好奇问题</span><span class="en">Questions</span></a>
     </div>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="both">双语</button>
+      <button type="button" data-lang="both">Both</button>
       <button type="button" data-lang="zh">中文</button>
       <button type="button" data-lang="en" class="on">EN</button>
     </div>
   </div>
 </nav>
 
-<header class="wrap top-zone" id="play">
+<header class="wrap top-zone">
   <div class="title-row">
     <div>
       <h1><span class="zh">118 个元素，<span class="grad">点一个看看！</span></span><span class="en">118 Elements — Tap One and See!</span></h1>
@@ -663,49 +797,6 @@ details.explore, section[id], .explore-head, .detail{scroll-margin-top:72px}
     </div>
   </div>
 
-  <div class="play-grid">
-    <button type="button" class="play-card play-life" id="lifeGo" data-short="家里寻宝">
-      <span class="tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#b45309" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22 24 7l18 15"/><path d="M11 20v20h26V20"/><path d="M20 40V29h8v11"/></svg></span>
-      <span class="pc-text"><b><span class="zh">找找你家里的元素</span><span class="en">Find Elements at Home</span></b>
-      <small><span class="zh">身体、手机、厨房…藏着谁？</span><span class="en">Body, phone, kitchen — who hides inside?</span></small></span>
-      <span class="pc-arrow" aria-hidden="true">→</span>
-    </button>
-
-    <div class="play-card play-random" id="randomCard" data-short="抽一个">
-      <span class="tile" id="todayTile" role="button" tabindex="0">?</span>
-      <span class="pc-text"><b><span class="zh">今日元素</span><span class="en">Element of the Day</span> · <span id="todayName">…</span></b>
-      <small><button type="button" id="randomBtn" class="pc-btn"><span class="zh">抽一个惊喜 →</span><span class="en">Draw a surprise →</span></button></small></span>
-    </div>
-
-    <button type="button" class="play-card play-guess" id="guessBtn" data-short="猜一猜" aria-expanded="false" aria-controls="guessPanel">
-      <span class="tile" aria-hidden="true">?</span>
-      <span class="pc-text"><b><span class="zh">猜一猜这是谁？</span><span class="en">Guess Who?</span></b>
-      <small><span class="zh">电线里、贝壳里藏着哪种元素？</span><span class="en">Which element hides in wires and shells?</span></small></span>
-      <span class="pc-arrow" aria-hidden="true">→</span>
-    </button>
-
-    <button type="button" class="play-card play-atom" id="atomBtn" data-short="3D 原子">
-      <span class="tile" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="5" fill="#e4572e"/><g fill="none" stroke="#4f46e5" stroke-width="2.4"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/></g><circle cx="44" cy="24" r="3.4" fill="#0891b2"/></svg></span>
-      <span class="pc-text"><b><span class="zh">转一转 3D 原子</span><span class="en">Spin a 3D Atom</span></b>
-      <small><span class="zh">拖动旋转，还能切换电子云</span><span class="en">Drag to spin; try the electron cloud</span></small></span>
-      <span class="pc-arrow" aria-hidden="true">→</span>
-    </button>
-  </div>
-  <div class="scene-row">
-    <span class="scene-label"><span class="zh">生活寻宝</span><span class="en">Treasure hunt</span>:</span>
-    <div class="scene-chips" id="sceneChips">
-        <button type="button" data-scene="body"><span class="zh">身体</span><span class="en">Body</span></button>
-        <button type="button" data-scene="phone"><span class="zh">手机</span><span class="en">Phone</span></button>
-        <button type="button" data-scene="kitchen"><span class="zh">厨房</span><span class="en">Kitchen</span></button>
-        <button type="button" data-scene="home"><span class="zh">家里</span><span class="en">Home</span></button>
-        <button type="button" data-scene="transport"><span class="zh">交通</span><span class="en">Cars</span></button>
-        <button type="button" data-scene="medical"><span class="zh">看医生</span><span class="en">Doctor</span></button>
-        <button type="button" data-scene="nature"><span class="zh">大自然</span><span class="en">Nature</span></button>
-        <button type="button" data-scene="earth"><span class="zh">地球</span><span class="en">Earth</span></button>
-      </div>
-  </div>
-
-  <div class="card guess-panel" id="guessPanel" hidden></div>
 </header>
 
 <main class="wrap">
@@ -715,7 +806,7 @@ details.explore, section[id], .explore-head, .detail{scroll-margin-top:72px}
     <div class="searchbox">
       <svg class="sicon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="search" type="search" autocomplete="off"
-        placeholder="找元素：铁 / Fe / Iron / 26 …  Find an element">
+        placeholder="Find an element: Iron / Fe / 26 …" aria-label="Find an element">
       <div class="search-results" id="searchResults"></div>
     </div>
     <div class="seg" id="colorMode" role="group" aria-label="Colour mode">
@@ -753,6 +844,54 @@ details.explore, section[id], .explore-head, .detail{scroll-margin-top:72px}
 
 
 
+
+
+<section class="play-section" id="play" aria-label="Play">
+  <div class="explore-head"><h2><span class="zh">好玩入口</span><span class="en">Play &amp; Explore</span></h2></div>
+  <div class="play-grid">
+    <button type="button" class="play-card play-life" id="lifeGo" data-short-zh="家里寻宝" data-short-en="Home">
+      <span class="tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#b45309" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22 24 7l18 15"/><path d="M11 20v20h26V20"/><path d="M20 40V29h8v11"/></svg></span>
+      <span class="pc-text"><b><span class="zh">找找你家里的元素</span><span class="en">Find Elements at Home</span></b>
+      <small><span class="zh">身体、手机、厨房…藏着谁？</span><span class="en">Body, phone, kitchen — who hides inside?</span></small></span>
+      <span class="pc-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <div class="play-card play-random" id="randomCard" data-short-zh="抽一个" data-short-en="Surprise">
+      <span class="tile" id="todayTile" role="button" tabindex="0">?</span>
+      <span class="pc-text"><b><span class="zh">今日元素</span><span class="en">Element of the Day</span><span id="todayName"></span></b>
+      <small><button type="button" id="randomBtn" class="pc-btn"><span class="zh">抽一个惊喜 →</span><span class="en">Draw one →</span></button></small></span>
+    </div>
+
+    <button type="button" class="play-card play-guess" id="guessBtn" data-short-zh="猜一猜" data-short-en="Guess" aria-expanded="false" aria-controls="guessPanel">
+      <span class="tile" aria-hidden="true">?</span>
+      <span class="pc-text"><b><span class="zh">猜一猜这是谁？</span><span class="en">Guess Who?</span></b>
+      <small><span class="zh">电线里、贝壳里藏着哪种元素？</span><span class="en">Which element hides in wires and shells?</span></small></span>
+      <span class="pc-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <button type="button" class="play-card play-atom" id="atomBtn" data-short-zh="3D 原子" data-short-en="3D Atom">
+      <span class="tile" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="5" fill="#e4572e"/><g fill="none" stroke="#4f46e5" stroke-width="2.4"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/></g><circle cx="44" cy="24" r="3.4" fill="#0891b2"/></svg></span>
+      <span class="pc-text"><b><span class="zh">转一转 3D 原子</span><span class="en">Spin a 3D Atom</span></b>
+      <small><span class="zh">拖动旋转，还能切换电子云</span><span class="en">Drag to spin; try the electron cloud</span></small></span>
+      <span class="pc-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+  <div class="scene-row">
+    <span class="scene-label"><span class="zh">生活寻宝</span><span class="en">Treasure hunt</span>:</span>
+    <div class="scene-chips" id="sceneChips">
+        <button type="button" data-scene="body"><span class="zh">身体</span><span class="en">Body</span></button>
+        <button type="button" data-scene="phone"><span class="zh">手机</span><span class="en">Phone</span></button>
+        <button type="button" data-scene="kitchen"><span class="zh">厨房</span><span class="en">Kitchen</span></button>
+        <button type="button" data-scene="home"><span class="zh">家里</span><span class="en">Home</span></button>
+        <button type="button" data-scene="transport"><span class="zh">交通</span><span class="en">Cars</span></button>
+        <button type="button" data-scene="medical"><span class="zh">看医生</span><span class="en">Doctor</span></button>
+        <button type="button" data-scene="nature"><span class="zh">大自然</span><span class="en">Nature</span></button>
+        <button type="button" data-scene="earth"><span class="zh">地球</span><span class="en">Earth</span></button>
+      </div>
+  </div>
+
+  <div class="card guess-panel" id="guessPanel" hidden></div>
+</section>
 
 <div class="explore-head" id="explore">
   <h2><span class="zh">好奇吗？点开一个问题</span><span class="en">Curious? Open a Question</span></h2>
@@ -837,7 +976,7 @@ details.explore, section[id], .explore-head, .detail{scroll-margin-top:72px}
       <div class="kv" id="builderKv"></div>
       <input type="range" id="builderRange" min="1" max="20" value="11" step="1" aria-label="Atomic number">
       <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;font-weight:700">
-        <span>1 · H <span class="zh">氢</span></span><span>20 · Ca <span class="zh">钙</span></span>
+        <span>1 · H <span class="zh">氢</span><span class="en">Hydrogen</span></span><span>20 · Ca <span class="zh">钙</span><span class="en">Calcium</span></span>
       </div>
       <div class="callout">
         <p class="zh"><b>周期（行）= 电子层数。</b>钠有 3 层电子，所以在第 3 周期。<b>族（列）= 最外层电子数</b>（主族元素）：钠最外层 1 个电子，在第 1 族——所以它和锂、钾一样活泼，都急于甩掉这 1 个电子。</p>
@@ -1208,7 +1347,7 @@ var cellByZ = {};
 function cellHTML(el){
   return '<span class="z">'+el.z+'</span><span class="mass">'+el.massStr+'</span>'+
     '<span class="sym">'+el.sym+'</span><span class="cn">'+el.cn+'</span>'+
-    '<span class="enn">'+el.en+'</span>';
+    '<span class="enn'+(el.en.length>10?' xlong':(el.en.length>8?' long':''))+'">'+el.en+'</span>';
 }
 function buildTable(){
   var html = '<div class="glabel"></div>';
@@ -1217,8 +1356,8 @@ function buildTable(){
   for(var p=1;p<=7;p++){
     html += '<div class="plabel">'+p+'</div>';
     for(var gg=1;gg<=18;gg++){
-      if(p===6&&gg===3){ html += '<button type="button" class="cell placeholder" data-jump="lan" style="background:#e3d7fb"><span>57–71<small>镧系 Lanthanides</small></span></button>'; continue; }
-      if(p===7&&gg===3){ html += '<button type="button" class="cell placeholder" data-jump="act" style="background:#f6c9d8"><span>89–103<small>锕系 Actinides</small></span></button>'; continue; }
+      if(p===6&&gg===3){ html += '<button type="button" class="cell placeholder" data-jump="lan" style="background:#e3d7fb"><span>57–71<small><span class="zh">镧系</span><span class="en">Lanthanides</span></small></span></button>'; continue; }
+      if(p===7&&gg===3){ html += '<button type="button" class="cell placeholder" data-jump="act" style="background:#f6c9d8"><span>89–103<small><span class="zh">锕系</span><span class="en">Actinides</span></small></span></button>'; continue; }
       var el = null;
       for(var i=0;i<ELEMENTS.length;i++){
         var e=ELEMENTS[i];
@@ -1231,7 +1370,7 @@ function buildTable(){
   /* f rows */
   html += '<div class="fgap" style="grid-column:1/-1"></div>';
   [[1,"镧系","La"],[2,"锕系","Ac"]].forEach(function(row){
-    html += '<div class="plabel" title="'+row[1]+'">'+row[2]+'</div>';
+    html += '<div class="plabel" data-title-zh="'+row[1]+'" data-title-en="'+(row[0]===1?'Lanthanides':'Actinides')+'">'+row[2]+'</div>';
     html += '<div></div><div></div>';
     ELEMENTS.filter(function(e){return e.pos.f===row[0];}).forEach(function(el){
       html += '<button type="button" class="cell" data-z="'+el.z+'" aria-label="'+el.z+' '+el.cn+' '+el.en+'">'+cellHTML(el)+'</button>';
@@ -1292,7 +1431,8 @@ function renderLegend(){
   if(colorMode==="cat"){
     Object.keys(CATS).forEach(function(k){
       html += '<button type="button" data-cat="'+k+'" class="'+(activeFilter===k?"on":"")+'">'+
-        '<span class="dot" style="background:'+CATS[k].bg+'"></span>'+bi(CATS[k].zh,CATS[k].en)+'</button>';
+        '<span class="dot" style="background:'+CATS[k].bg+'"></span>'+
+        bi(CATS[k].zh,({alk:"Alkali",ae:"Alkaline earth",tm:"Transition",post:"Post-transition",unk:"Unknown"})[k]||CATS[k].en)+'</button>';
     });
     html += '<span class="hint">'+bi(activeFilter?"再次点击取消筛选":"点击图例只看一个家族",
       activeFilter?"Click again to clear":"Click a legend item to isolate a family")+'</span>';
@@ -1405,7 +1545,7 @@ function renderDetail(el){
         '<button type="button" data-am="bohr" class="'+(atomMode==="bohr"?"on":"")+'">'+bi("轨道模型","Bohr model")+'</button>'+
         '<button type="button" data-am="cloud" class="'+(atomMode==="cloud"?"on":"")+'">'+bi("电子云","Electron cloud")+'</button>'+
       '</div>'+
-      '<button type="button" class="icon-btn" id="atomPause">'+(atomPaused?bi("▶ 播放","Play"):bi("⏸ 暂停","Pause"))+'</button>'+
+      '<button type="button" class="icon-btn" id="atomPause">'+(atomPaused?bi("▶ 播放","▶ Play"):bi("⏸ 暂停","⏸ Pause"))+'</button>'+
     '</div>'+
     '<div class="drag-hint">'+bi("拖动可旋转 3D 原子 · 红色 = 质子，蓝色 = 中子，亮点 = 电子",
       "Drag to rotate the 3D atom · red = protons, blue = neutrons, bright dots = electrons")+'</div>'+
@@ -1434,12 +1574,14 @@ function renderDetail(el){
   detailEl.querySelectorAll("#atomModeSeg button").forEach(function(b){
     b.addEventListener("click",function(){
       atomMode = b.dataset.am;
+      atomDirty = true;
       detailEl.querySelectorAll("#atomModeSeg button").forEach(function(x){ x.classList.toggle("on",x===b); });
     });
   });
   document.getElementById("atomPause").addEventListener("click",function(){
     atomPaused = !atomPaused;
-    this.innerHTML = atomPaused ? bi("▶ 播放","Play") : bi("⏸ 暂停","Pause");
+    atomDirty = true;
+    this.innerHTML = atomPaused ? bi("▶ 播放","▶ Play") : bi("⏸ 暂停","⏸ Pause");
   });
   initAtom(el,cfg);
 }
@@ -1495,6 +1637,7 @@ function initAtom(el,cfg){
         z:rad*Math.sin(theta)*Math.sin(phi)});
     }
   });
+  atomDirty = true;
   atom = {canvas:canvas, ctx:canvas.getContext("2d"), el:el, nucleus:nucleus,
           shells:shells, cloud:cloud, yaw:0.6, pitch:0.42, time:rand()*10, dragging:false};
   var lastX=0,lastY=0;
@@ -1508,6 +1651,7 @@ function initAtom(el,cfg){
     atom.pitch += (e.clientY-lastY)*0.012;
     atom.pitch = Math.max(-1.45,Math.min(1.45,atom.pitch));
     lastX=e.clientX; lastY=e.clientY;
+    atomDirty = true;
   });
   ["pointerup","pointercancel"].forEach(function(ev){
     canvas.addEventListener(ev,function(){ atom.dragging=false; });
@@ -1602,16 +1746,33 @@ function drawAtom(){
   });
 }
 var lastFrame=performance.now();
+var atomVisible = true;   /* updated by IntersectionObserver below */
+var atomDirty = true;     /* one redraw is owed (new element, drag, mode change) */
 function loop(now){
   var dt=Math.min(0.05,(now-lastFrame)/1000); lastFrame=now;
-  if(atom && !atomPaused){
-    atom.time += dt;
-    if(!atom.dragging) atom.yaw += dt*0.22;
+  var onScreen = atomVisible && !document.hidden;
+  if(atom && onScreen && (!atomPaused || atom.dragging || atomDirty)){
+    if(!atomPaused){
+      atom.time += dt;
+      if(!atom.dragging) atom.yaw += dt*0.22;
+    }
+    drawAtom();
+    atomDirty = false;
   }
-  drawAtom();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      atomVisible = en.isIntersecting;
+      if(atomVisible) atomDirty = true;
+    });
+  },{threshold:0.02}).observe(detailEl);
+}
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden) atomDirty = true;
+});
 
 function selectElement(el,scroll){
   selected = el;
@@ -1630,14 +1791,66 @@ function selectElement(el,scroll){
 </script>
 
 <script>
-/* ================= LANGUAGE ================= */
-document.querySelectorAll(".lang-switch button").forEach(function(b){
-  b.addEventListener("click",function(){
-    document.querySelectorAll(".lang-switch button").forEach(function(x){ x.classList.toggle("on",x===b); });
-    document.body.classList.remove("lang-zh","lang-en");
-    if(b.dataset.lang!=="both") document.body.classList.add("lang-"+b.dataset.lang);
+/* ================= LANGUAGE (default English, choice saved) ================= */
+var LANG_KEY = "periodic-table-lang";
+var currentLang = "en";
+try{
+  var _storedLang = localStorage.getItem(LANG_KEY);
+  if(_storedLang==="zh"||_storedLang==="both"||_storedLang==="en") currentLang = _storedLang;
+}catch(e){}
+var LANG_TEXT = {
+  en:{placeholder:"Find an element: Iron / Fe / 26 …", searchLabel:"Find an element",
+      title:"The Periodic Table — Bilingual Teaching Site", htmlLang:"en"},
+  zh:{placeholder:"找元素：铁 / Fe / 26 …", searchLabel:"找元素",
+      title:"元素周期表 — 双语教学", htmlLang:"zh-CN"},
+  both:{placeholder:"找元素 / Find an element: 铁 · Fe · Iron · 26 …", searchLabel:"找元素 / Find an element",
+      title:"The Periodic Table — Bilingual Teaching Site", htmlLang:"en"}
+};
+function applyLang(lang, save){
+  currentLang = lang;
+  document.body.classList.remove("lang-zh","lang-en");
+  if(lang!=="both") document.body.classList.add("lang-"+lang);
+  document.querySelectorAll(".lang-switch button").forEach(function(x){
+    x.classList.toggle("on", x.dataset.lang===lang);
   });
+  var tx = LANG_TEXT[lang];
+  document.documentElement.lang = tx.htmlLang;
+  document.title = tx.title;
+  var si = document.getElementById("search");
+  if(si){ si.placeholder = tx.placeholder; si.setAttribute("aria-label", tx.searchLabel); }
+  /* element cells: aria-label in the active language */
+  if(typeof ELEMENTS!=="undefined" && typeof cellByZ!=="undefined"){
+    ELEMENTS.forEach(function(el){
+      var c = cellByZ[el.z]; if(!c) return;
+      c.setAttribute("aria-label", lang==="en" ? el.z+" "+el.en
+        : lang==="zh" ? el.z+" "+el.cn : el.z+" "+el.cn+" "+el.en);
+      c.title = lang==="zh" ? el.cn+" · "+el.sym : el.en+" · "+el.sym;
+    });
+  }
+  document.querySelectorAll(".plabel[data-title-zh]").forEach(function(el){
+    el.title = lang==="en" ? el.dataset.titleEn
+      : lang==="zh" ? el.dataset.titleZh : el.dataset.titleZh+" "+el.dataset.titleEn;
+  });
+  document.querySelectorAll(".pin-dot[data-obj-zh]").forEach(function(el){
+    el.setAttribute("aria-label", el.dataset.caseNo+". "+
+      (lang==="en" ? el.dataset.objEn : lang==="zh" ? el.dataset.objZh
+        : el.dataset.objZh+" / "+el.dataset.objEn));
+  });
+  var tile = document.getElementById("todayTile");
+  if(tile && typeof todayEl!=="undefined" && todayEl){
+    tile.title = lang==="en" ? todayEl.en : lang==="zh" ? todayEl.cn : todayEl.cn+" "+todayEl.en;
+  }
+  var canvas = document.getElementById("atomCanvas");
+  if(canvas) canvas.setAttribute("aria-label",
+    lang==="zh" ? "3D 原子模型" : "3D atom model");
+  if(save){
+    try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+  }
+}
+document.querySelectorAll(".lang-switch button").forEach(function(b){
+  b.addEventListener("click",function(){ applyLang(b.dataset.lang, true); });
 });
+applyLang(currentLang, false);
 
 /* ================= SEARCH + QUICK ================= */
 var searchInput=document.getElementById("search");
@@ -1654,7 +1867,7 @@ searchInput.addEventListener("input",function(){
   }else{
     searchResults.innerHTML=hits.map(function(el){
       return '<button type="button" data-z="'+el.z+'"><span class="sym" style="color:'+CATS[el.cat].strong+'">'+el.sym+'</span>'+
-        '<span>'+el.cn+' · '+el.en+'</span><span class="meta">#'+el.z+' · '+bi(CATS[el.cat].zh,CATS[el.cat].en)+'</span></button>';
+        '<span>'+bi(el.cn,el.en)+'</span><span class="meta">#'+el.z+' · '+bi(CATS[el.cat].zh,CATS[el.cat].en)+'</span></button>';
     }).join("");
     searchResults.querySelectorAll("button[data-z]").forEach(function(b){
       b.addEventListener("click",function(){
@@ -1672,7 +1885,7 @@ document.addEventListener("click",function(e){
 document.getElementById("quickChips").innerHTML =
   ["H","O","C","Na","Fe","Cu","Ag","Au","U"].map(function(s){
     var el=BY_SYM[s];
-    return '<button type="button" class="chip" data-sym="'+s+'">'+s+' '+el.cn+'</button>';
+    return '<button type="button" class="chip" data-sym="'+s+'">'+s+' '+bi(el.cn,el.en)+'</button>';
   }).join(" ");
 document.querySelectorAll("#quickChips .chip").forEach(function(b){
   b.addEventListener("click",function(){ selectElement(BY_SYM[b.dataset.sym],true); });
@@ -2015,6 +2228,7 @@ function renderLife(key){
       "Tap a numbered dot on the picture to see what hides inside that thing; then tap a card below to see what the atom looks like.")+'</p>';
   html+='<div class="scene-art">'+d.art+d.cases.map(function(c,i){
     return '<button type="button" class="pin-dot" data-case="'+i+'" style="left:'+c[5]+'%;top:'+c[6]+'%" '+
+          'data-case-no="'+(i+1)+'" data-obj-zh="'+c[1]+'" data-obj-en="'+c[2]+'" '+
       'aria-label="'+(i+1)+'. '+c[1]+' / '+c[2]+'">'+(i+1)+'</button>';
   }).join("")+'</div>';
   html+='<div class="case-grid">'+d.cases.map(function(c,i){
@@ -2033,7 +2247,7 @@ function renderLife(key){
     html+='<h4 class="bars-title">'+bi(d.barsTitle[0],d.barsTitle[1])+'</h4>'+
       '<div class="bars" id="lifeBars">'+d.bars.map(function(b){
         var el=BY_SYM[b[0]];
-        return '<div class="bar-row"><span class="lab">'+b[0]+' '+el.cn+' <span class="en-inline">'+el.en+'</span></span>'+
+        return '<div class="bar-row"><span class="lab">'+b[0]+' '+bi(el.cn,el.en)+'</span>'+
           '<span class="bar-track"><span class="bar-fill" style="display:block;--w:'+(b[1]/max*100).toFixed(1)+'%;background:'+CATS[el.cat].strong+'"></span></span>'+
           '<span class="val">'+b[1]+'%</span></div>';
       }).join("")+'</div>';
@@ -2055,6 +2269,7 @@ function renderLife(key){
   });
   var bars=document.getElementById("lifeBars");
   if(bars) requestAnimationFrame(function(){ requestAnimationFrame(function(){ bars.classList.add("go"); }); });
+  if(typeof applyLang==="function") applyLang(currentLang, false);
 }
 document.querySelectorAll("#lifeTabs button").forEach(function(b){
   b.addEventListener("click",function(){
@@ -2082,8 +2297,8 @@ function quizQuestion(){
     qZh="原子序数为 "+el.z+"（有 "+el.z+" 个质子）的是哪种元素？";
     qEn="Which element has atomic number "+el.z+" ("+el.z+" protons)?";
   }else if(type===2){
-    qZh="「"+el.cn+"」的英文名与符号是哪一组？";
-    qEn="What are the English name and symbol of "+el.cn+"?";
+    qZh="「"+el.cn+"」的元素符号是哪一个？";
+    qEn="What is the symbol for "+el.en.toLowerCase()+"?";
   }else{
     var cfg=configOf(el.z);
     qZh="某元素位于第 "+el.pos.p+" 周期"+(el.pos.f?"（f 区）":"、第 "+el.pos.g+" 族")+
@@ -2104,7 +2319,7 @@ function quizQuestion(){
   updateQuizScore();
   var box=document.getElementById("quizOpts");
   box.innerHTML=opts.map(function(o){
-    var label = type===2 ? (o.en+" · "+o.sym) : (o.sym+" · "+o.cn+" "+o.en);
+    var label = type===2 ? o.sym : (o.sym+" · "+bi(o.cn,o.en));
     return '<button type="button" data-z="'+o.z+'">'+label+'</button>';
   }).join("");
   box.querySelectorAll("button").forEach(function(b){
@@ -2158,11 +2373,27 @@ quizQuestion();
 
 <script>
 /* ================= PLAY HOOKS + EXPLORE ACCORDION ================= */
+var COLLECTED_KEY = "periodic-table-collected";
 var collected = {};
+try{
+  var _storedCollected = JSON.parse(localStorage.getItem(COLLECTED_KEY) || "[]");
+  if(Array.isArray(_storedCollected)){
+    _storedCollected.forEach(function(z){
+      z = +z;
+      if(z>=1 && z<=118) collected[z] = true;
+    });
+  }
+}catch(e){}
+function saveCollected(){
+  try{ localStorage.setItem(COLLECTED_KEY, JSON.stringify(Object.keys(collected).map(Number))); }catch(e){}
+}
 function updateCollected(){
   var n = Object.keys(collected).length;
   document.getElementById("collectedCount").textContent = n + " / 118";
   document.getElementById("collectedBar").style.width = (n/118*100).toFixed(1) + "%";
+  Object.keys(collected).forEach(function(z){
+    if(cellByZ[z]) cellByZ[z].classList.add("in-collection");
+  });
 }
 function firstSentence(t){
   var i = t.indexOf("。");
@@ -2176,6 +2407,7 @@ selectElement = function(el, scroll){
   _selectElement(el, scroll);
   var isNew = !collected[el.z];
   collected[el.z] = true;
+  saveCollected();
   updateCollected();
   var cell = cellByZ[el.z];
   if(cell){
@@ -2202,7 +2434,9 @@ selectElement = function(el, scroll){
   detailEl.classList.remove("flash"); void detailEl.offsetWidth; detailEl.classList.add("flash");
 };
 collected[selected.z] = true;
+saveCollected();
 updateCollected();
+applyLang(currentLang, false); /* cells exist now: localise aria-labels/titles */
 
 /* tapping a cell on narrow screens expands the detail panel right below the table */
 document.getElementById("ptable").addEventListener("click", function(e){
@@ -2275,7 +2509,7 @@ var todayTile = document.getElementById("todayTile");
 todayTile.textContent = todayEl.sym;
 todayTile.style.background = CATS[todayEl.cat].bg;
 document.getElementById("todayName").innerHTML =
-  todayEl.cn + " · " + todayEl.en + " · #" + todayEl.z;
+  bi(todayEl.cn, todayEl.en) + " · #" + todayEl.z;
 todayTile.style.cursor = "pointer";
 todayTile.title = todayEl.cn + " " + todayEl.en;
 todayTile.addEventListener("click", function(){ revealElement(todayEl); });
@@ -2314,7 +2548,7 @@ document.getElementById("randomBtn").addEventListener("click", function(){
       todayTile.textContent = picked.sym;
       todayTile.style.background = CATS[picked.cat].bg;
       document.getElementById("todayName").innerHTML =
-        bi("抽到了：","You drew: ") + picked.cn + " · " + picked.en + " · #" + picked.z;
+        bi("抽到了："+picked.cn, "You drew: "+picked.en) + " · #" + picked.z;
       drawing = false;
       revealElement(picked);
     }
@@ -2346,7 +2580,7 @@ function newGuess(){
     '<p class="guess-q"><span class="zh">「'+clue.objZh+'」里藏着哪种元素？</span>'+
     '<span class="en">Which element hides in "'+clue.objEn+'"?</span></p>'+
     '<div class="guess-opts">'+opts.map(function(o){
-      return '<button type="button" data-sym="'+o.sym+'">'+o.sym+' · '+o.cn+' '+o.en+'</button>';
+      return '<button type="button" data-sym="'+o.sym+'">'+o.sym+' · '+bi(o.cn,o.en)+'</button>';
     }).join("")+'</div>'+
     '<div class="guess-feed" id="guessFeed"></div>'+
     '<div class="guess-actions">'+
