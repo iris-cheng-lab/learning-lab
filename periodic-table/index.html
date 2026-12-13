@@ -201,9 +201,9 @@ body.lang-zh .cell .enn{display:none}
 .bigcell .enn{text-align:center;font-size:.72rem;opacity:.7}
 .detail h3{margin:0;font-size:1.5rem;line-height:1.2}
 .detail .cat-tag{display:inline-block;margin-top:6px;padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:800;color:#182238}
-.atom-stage{position:relative;margin-top:14px;border-radius:14px;overflow:hidden;
+.atom-stage{position:relative;width:100%;max-width:430px;aspect-ratio:10/9;margin:14px auto 0;border-radius:14px;overflow:hidden;
   background:radial-gradient(circle at 50% 42%,#1d2a52,#0a1024 72%);border:1px solid var(--line)}
-.atom-stage canvas{display:block;width:100%;height:288px;touch-action:none;cursor:grab}
+.atom-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .atom-stage canvas:active{cursor:grabbing}
 .stage-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .stage-tools .seg button{padding:6px 12px;font-size:.83rem;min-height:36px}
@@ -1588,6 +1588,46 @@ function renderDetail(el){
 
 /* ---- 3D atom engine (canvas, orthographic projection with depth) ---- */
 var atom = null;
+var atomResizeObserver = null;
+/* Keep the canvas backing store exactly matched to its CSS box x
+   devicePixelRatio, so the browser never stretches the bitmap to a
+   different aspect ratio (which turned circular orbits into ellipses).
+   Drawing then happens in CSS pixels via a DPR transform, with one
+   isotropic scale for x and y. */
+function syncAtomCanvasSize(){
+  if(!atom || !document.body.contains(atom.canvas)) return false;
+  var rect = atom.canvas.getBoundingClientRect();
+  if(rect.width < 1 || rect.height < 1) return false;
+  var dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+  var bw = Math.max(1, Math.round(rect.width * dpr));
+  var bh = Math.max(1, Math.round(rect.height * dpr));
+  if(atom.canvas.width === bw && atom.canvas.height === bh &&
+     atom.cssW === rect.width && atom.cssH === rect.height && atom.dpr === dpr){
+    return false;
+  }
+  atom.cssW = rect.width;
+  atom.cssH = rect.height;
+  atom.dpr = dpr;
+  if(atom.canvas.width !== bw) atom.canvas.width = bw;
+  if(atom.canvas.height !== bh) atom.canvas.height = bh;
+  atomDirty = true;
+  return true;
+}
+/* devicePixelRatio can change without a resize (browser zoom, dragging
+   the window to a monitor with a different density): watch for it. */
+function watchAtomDpr(){
+  if(!window.matchMedia) return;
+  var mq = window.matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)");
+  if(!mq.addEventListener) return;
+  mq.addEventListener("change", function(){
+    syncAtomCanvasSize();
+    watchAtomDpr();
+  }, {once:true});
+}
+window.addEventListener("resize", syncAtomCanvasSize);
+window.addEventListener("orientationchange", syncAtomCanvasSize);
+if(window.visualViewport) window.visualViewport.addEventListener("resize", syncAtomCanvasSize);
+watchAtomDpr();
 function seededRandom(seed){
   var s = seed>>>0;
   return function(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; };
@@ -1639,7 +1679,14 @@ function initAtom(el,cfg){
   });
   atomDirty = true;
   atom = {canvas:canvas, ctx:canvas.getContext("2d"), el:el, nucleus:nucleus,
-          shells:shells, cloud:cloud, yaw:0.6, pitch:0.42, time:rand()*10, dragging:false};
+          shells:shells, cloud:cloud, yaw:0.6, pitch:0.42, time:rand()*10, dragging:false,
+          cssW:0, cssH:0, dpr:1};
+  syncAtomCanvasSize();
+  if("ResizeObserver" in window){
+    if(atomResizeObserver) atomResizeObserver.disconnect();
+    atomResizeObserver = new ResizeObserver(function(){ syncAtomCanvasSize(); });
+    atomResizeObserver.observe(canvas);
+  }
   var lastX=0,lastY=0;
   canvas.addEventListener("pointerdown",function(e){
     atom.dragging=true; lastX=e.clientX; lastY=e.clientY;
@@ -1674,7 +1721,14 @@ function drawSphere(ctx,x,y,r,c1,c2){
 var SHELL_COLORS=["#22d3ee","#818cf8","#e879f9","#fbbf24","#34d399","#fb7185","#facc15"];
 function drawAtom(){
   if(!atom || !document.body.contains(atom.canvas)) return;
-  var ctx=atom.ctx, W=atom.canvas.width, H=atom.canvas.height;
+  var ctx=atom.ctx;
+  var W=atom.cssW || atom.canvas.clientWidth;
+  var H=atom.cssH || atom.canvas.clientHeight;
+  if(W<1 || H<1) return;
+  /* draw in CSS pixels; the backing store is W x H x dpr (see
+     syncAtomCanvasSize), and one scale serves both axes, so
+     circular orbits stay circular at any container size */
+  ctx.setTransform(atom.dpr || 1, 0, 0, atom.dpr || 1, 0, 0);
   var cx=W/2, cy=H/2, scale=Math.min(W,H)/300;
   ctx.clearRect(0,0,W,H);
   /* backdrop stars */
@@ -1682,7 +1736,7 @@ function drawAtom(){
   for(var s=0;s<40;s++){
     var sx=(s*173)%W, sy=(s*269)%H;
     ctx.globalAlpha=0.12+((s*37)%10)/38;
-    ctx.beginPath(); ctx.arc(sx,sy,1.4,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx,sy,1.1,0,Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha=1;
   var items=[];
@@ -1751,6 +1805,9 @@ var atomDirty = true;     /* one redraw is owed (new element, drag, mode change)
 function loop(now){
   var dt=Math.min(0.05,(now-lastFrame)/1000); lastFrame=now;
   var onScreen = atomVisible && !document.hidden;
+  /* safety net alongside ResizeObserver: if the container or DPR
+     changed by any route, resize the backing store before drawing */
+  if(atom && onScreen) syncAtomCanvasSize();
   if(atom && onScreen && (!atomPaused || atom.dragging || atomDirty)){
     if(!atomPaused){
       atom.time += dt;
